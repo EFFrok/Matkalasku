@@ -51,7 +51,7 @@ export function SettingsScreen({
         <div className="fields">
           <label className="wide">
             Oma nimi
-            <input value={workerName} placeholder="Pekka Pouta" onChange={(event) => setWorkerName(event.target.value)} />
+            <input value={workerName} placeholder="Lisää oma nimi" onChange={(event) => setWorkerName(event.target.value)} />
           </label>
           <label>
             Kilometrikorvaus €/km

@@ -16,7 +16,6 @@ export function MonthScreen({
   onEdit,
   onCopy,
   onDelete,
-  onExamples,
   onPdf,
   onEntryPdf,
   onClientPdf,
@@ -32,7 +31,6 @@ export function MonthScreen({
   onEdit: (entry: Entry) => void;
   onCopy: (entry: Entry) => void;
   onDelete: (entry: Entry) => void;
-  onExamples: () => void;
   onPdf: () => void;
   onEntryPdf: (entry: Entry) => void;
   onClientPdf: (clientName: string) => void;
@@ -74,7 +72,6 @@ export function MonthScreen({
             </button>
           ))}
         </div>
-        <button className="ghost" type="button" onClick={onExamples}>Lisää esimerkit</button>
       </div>
 
       {template === "opetus" && clients.length > 0 && (
@@ -92,7 +89,6 @@ export function MonthScreen({
           <p>{emptyText(template)}</p>
           <div className="row-actions">
             <button className="primary" type="button" onClick={onCreate}>Uusi merkintä</button>
-            <button className="ghost" type="button" onClick={onExamples}>Lisää esimerkit</button>
           </div>
         </section>
       ) : (
@@ -147,9 +143,9 @@ function durationSuffix(start: number | null, end: number | null): string {
 }
 
 function emptyText(template: TemplateId): string {
-  if (template === "opetus") return "Lisää käynti tai täytä pohja esimerkeillä. Asiakkaat näkyvät aikajärjestyksessä, mutta jokaiselle saa oman kuukauden PDF:n.";
-  if (template === "ktt") return "Lisää käynti tai täytä pohja esimerkeillä. Kuukauden PDF kokoaa kaikki käynnit, ja jokaisesta käynnistä saa myös oman PDF:n.";
-  return "Lisää käynti tai täytä pohja esimerkeillä. PDF näyttää vain tämän pohjan ja tämän kuukauden kaikki asiakkaat.";
+  if (template === "opetus") return "Lisää käynti. Asiakkaat näkyvät aikajärjestyksessä, mutta jokaiselle saa oman kuukauden PDF:n.";
+  if (template === "ktt") return "Lisää käynti. Kuukauden PDF kokoaa kaikki käynnit, ja jokaisesta käynnistä saa myös oman PDF:n.";
+  return "Lisää käynti. PDF näyttää vain tämän pohjan ja tämän kuukauden kaikki asiakkaat.";
 }
 
 function uniqueClients(entries: Entry[]): string[] {

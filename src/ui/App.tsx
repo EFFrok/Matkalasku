@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { adoptClient, clientKey, copyClient, exampleEntries, monthEntries, prepareEntry } from "../domain/entries";
+import { adoptClient, clientKey, copyClient, monthEntries, prepareEntry } from "../domain/entries";
 import { currentMonth, defaultDateForMonth } from "../domain/time";
 import { emptyEntry, type Entry, type Settings, type TemplateId } from "../domain/types";
 import { loadData, saveData } from "../storage/local";
@@ -74,16 +74,11 @@ export function App() {
     setScreen("month");
   }
 
-  function addExamples() {
-    setEntries((current) => [...current, ...exampleEntries(template, month)]);
-  }
-
   return (
     <div className="app">
       <header className="topbar no-print">
         <div className="brand">
           <strong>Matkalasku</strong>
-          <span>DEMO</span>
         </div>
         <nav className="nav">
           <button className={screen === "month" || screen === "entry" ? "active" : ""} type="button" onClick={() => { setDraft(null); setScreen("month"); }}>Merkinnät</button>
@@ -105,7 +100,6 @@ export function App() {
             onEdit={openEdit}
             onCopy={openCopy}
             onDelete={deleteEntry}
-            onExamples={addExamples}
             onPdf={() => openPdf({ kind: "month" })}
             onEntryPdf={(entry) => openPdf({ kind: "entry", entryId: entry.id })}
             onClientPdf={(clientName) => openPdf({ kind: "client", clientName })}

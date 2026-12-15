@@ -120,7 +120,7 @@ export function EntryScreen({
           {entry.template === "opetus" && (
             <>
               <TextField
-                label="Oppituntikerrat"
+                label="Myönnetyt oppituntikerrat"
                 value={entry.grantedHours}
                 placeholder="10"
                 onChange={(grantedHours) => patch({ grantedHours })}
@@ -130,7 +130,7 @@ export function EntryScreen({
                 <input type="date" value={entry.validUntil} onChange={(event) => patch({ validUntil: event.target.value })} />
               </label>
               <label className="wide">
-                Tukiviittomia iloisesti oppien -kansio annettu
+                Tukiviittomia iloisesti oppien - kansio annettu
                 <input type="date" value={entry.folderGivenOn} onChange={(event) => patch({ folderGivenOn: event.target.value })} />
               </label>
             </>
